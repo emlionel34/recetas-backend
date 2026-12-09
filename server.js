@@ -4,6 +4,7 @@ const authRoutes = require('./routes/auth');
 const favoriteRoutes = require('./routes/favorites');
 const userRoutes = require('./routes/users');
 const oauthRoutes = require('./routes/oauth');
+const { permitirOrigenesWeb } = require('./middleware/cors');
  
 const app = express(); 
 
@@ -11,6 +12,9 @@ const app = express();
 // En tu compu sigue siendo 4000.
 const PORT = process.env.PORT || 4000; 
  
+// Deja que la versión web de la app use la API
+app.use(permitirOrigenesWeb);
+
 app.use(express.json()); 
 
 app.use('/api/recipes', recipeRoutes); 

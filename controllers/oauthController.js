@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
+const { direccionWebPermitida } = require('../config/origenes');
 
 // Hace un pedido a un servicio externo y devuelve la respuesta ya leída.
 // Si el servicio contesta con error, lanza una excepción.
@@ -96,30 +97,6 @@ const PROVEEDORES = {
                 verificado: datos.email_verified === true
             };
         }
-    },
-
-    facebook: {
-        nombre: 'Facebook',
-        autorizar: 'https://www.facebook.com/v25.0/dialog/oauth',
-        token: 'https://graph.facebook.com/v25.0/oauth/access_token',
-        metodoToken: 'GET',
-        scope: 'email,public_profile',
-        variableId: 'FACEBOOK_CLIENT_ID',
-        variableSecreto: 'FACEBOOK_CLIENT_SECRET',
-        leerPerfil: async (accessToken) => {
-            const datos = await pedirJson(
-                'https://graph.facebook.com/v25.0/me?fields=id,name,email' +
-                `&access_token=${encodeURIComponent(accessToken)}`
-            );
-
-            // Facebook solo entrega un correo si la cuenta tiene uno válido.
-            // Si la cuenta no tiene correo, no se puede entrar.
-            return {
-                nombre: datos.name,
-                correo: datos.email,
-                verificado: Boolean(datos.email)
-            };
-        }
     }
 };
 
@@ -133,7 +110,8 @@ const buscarProveedor = (nombre) => {
 // Solo se aceptan direcciones de regreso que pertenezcan a nuestra app.
 // Así nadie puede usar el servidor para mandar a un usuario a un sitio ajeno.
 const esDireccionDeLaApp = (direccion) => {
-    return /^(recetas|exp|exps):\/\//i.test(direccion || '');
+    // Apps de celular (APK o Expo Go) o la versión web publicada
+    return /^(recetas|exp|exps):\/\//i.test(direccion || '') || direccionWebPermitida(direccion);
 };
 
 // Dirección fija del servidor donde el servicio devuelve al usuario

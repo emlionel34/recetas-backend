@@ -14,7 +14,7 @@ const {
 // Tiene que ir antes que las rutas con :proveedor, para que "me" no se confunda con un servicio.
 router.get('/me', verificarToken, obtenerPerfil);
 
-// Acceso con un servicio externo (discord, github, google o facebook):
+// Acceso con un servicio externo (discord, github o google):
 // primero se va al servicio y después vuelve al callback
 router.get('/:proveedor', iniciarConServicio);
 router.get('/:proveedor/callback', callbackDeServicio);

@@ -73,6 +73,7 @@ const listarFavoritos = async (req, res) => {
         });
     }
 };
+
 const eliminarFavorito = async (req, res) => {
     try {
         const id_usuario = req.usuario.id_usuario;
