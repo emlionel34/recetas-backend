@@ -9,10 +9,9 @@ const { permitirOrigenesWeb } = require('./middleware/cors');
 const app = express(); 
 
 // En la nube el puerto lo asigna el servidor (process.env.PORT).
-// En tu compu sigue siendo 4000.
 const PORT = process.env.PORT || 4000; 
  
-// Deja que la versión web de la app use la API
+// la versión web de la app use la API
 app.use(permitirOrigenesWeb);
 
 app.use(express.json()); 
