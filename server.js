@@ -23,7 +23,7 @@ app.use('/api/favorites', favoriteRoutes);
 app.use('/api/users', userRoutes);
  
 app.get('/', (req, res) => { 
-    res.send('Hola Emi, mi backend funciona'); 
+    res.send('el backend funciona'); 
 }); 
  
 app.listen(PORT, () => { 
