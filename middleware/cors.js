@@ -1,6 +1,6 @@
 const { origenPermitido } = require('../config/origenes');
 
-// Permite que la versión web de la app (que vive en otra dirección) use esta API.
+// Permite que la versión web de la app use esta API.
 // El navegador solo deja hacer pedidos a otra dirección si el servidor lo autoriza.
 // Las apps de celular no envían "Origin", así que no les afecta.
 const permitirOrigenesWeb = (req, res, next) => {
