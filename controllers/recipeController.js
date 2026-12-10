@@ -1,6 +1,6 @@
 const pool = require('../config/db');
 
-// La imagen es opcional. Si viene, tiene que ser un enlace http o https.
+// La imagen es opcional. tiene que ser un enlace http o https.
 const imagenValida = (imagen) => {
     return !imagen || /^https?:\/\//i.test(imagen);
 };
@@ -31,7 +31,7 @@ const validarReceta = (cuerpo) => {
         return { error: 'El nombre de la receta debe tener al menos 3 caracteres' };
     }
 
-    // Enlace de la imagen (si lo hay)
+    // Enlace de la imagen
     if (!imagenValida(imagen)) {
         return { error: 'La imagen debe ser un enlace que empiece con http o https' };
     }
