@@ -18,9 +18,9 @@ const pedirJson = async (direccion, opciones) => {
 };
 
 // Configuración de cada servicio. Para sumar uno nuevo, se agrega un bloque.
-//  - autorizar / token: direcciones del servicio para el acceso (OAuth2)
-//  - variableId / variableSecreto: nombres de las variables de entorno en Render
-//  - leerPerfil: devuelve { nombre, correo, verificado } a partir del token del servicio
+// autorizar / token: direcciones del servicio para el acceso (OAuth2)
+// variableId / variableSecreto: nombres de las variables de entorno en Render
+// leerPerfil: devuelve { nombre, correo, verificado } a partir del token del servicio
 const PROVEEDORES = {
     discord: {
         nombre: 'Discord',
@@ -107,10 +107,9 @@ const buscarProveedor = (nombre) => {
         : null;
 };
 
-// Solo se aceptan direcciones de regreso que pertenezcan a nuestra app.
-// Así nadie puede usar el servidor para mandar a un usuario a un sitio ajeno.
+// Solo se aceptan direcciones de regreso que pertenezcan a la app.
 const esDireccionDeLaApp = (direccion) => {
-    // Apps de celular (APK o Expo Go) o la versión web publicada
+    // Apps de celular (APK o Expo Go) o la versión web 
     return /^(recetas|exp|exps):\/\//i.test(direccion || '') || direccionWebPermitida(direccion);
 };
 
@@ -119,7 +118,7 @@ const direccionDeRetorno = (proveedor) => {
     return `${process.env.BACKEND_URL}/api/auth/${proveedor}/callback`;
 };
 
-// Vuelve a la app agregando datos a la dirección (por ejemplo ?token=...)
+// Vuelve a la app agregando datos a la dirección 
 const volverALaApp = (res, direccion, datos) => {
     const separador = direccion.includes('?') ? '&' : '?';
     const consulta = new URLSearchParams(datos).toString();
@@ -139,7 +138,7 @@ const crearToken = (usuario) => {
     );
 };
 
-// Busca al usuario por su correo. Si no existe, lo crea con rol 1 (usuario común).
+// Busca al usuario por su correo. Si no existe, lo crea con rol 1.
 const buscarOCrearUsuario = async (nombre, correo) => {
     correo = correo.trim().toLowerCase();
 
